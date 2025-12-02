@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-solicitar
+  annotations:
+    konghq.com/strip-path: "false"
+    konghq.com/rewrite: "/tutorias"     # ⬅️ ESTO CAMBIA /api/solicitar a /tutorias para el Pod
+    konghq.com/plugins: global-cors
+spec:
+  ingressClassName: kong
+  rules:
+  - http:
+      paths:
+      - path: /api/solicitar
+        pathType: Prefix
+        backend:
+          service:
+            name: ms-tutorias-service
+            port:
+              number: 3000

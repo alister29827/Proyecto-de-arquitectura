@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-usuarios-service
+spec:
+  selector:
+    app: ms-usuarios
+  ports:
+    - protocol: TCP
+      port: 3001
+      targetPort: 3001
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-usuarios-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-usuarios
+  template:
+    metadata:
+      labels:
+        app: ms-usuarios
+    spec:
+      containers:
+        - name: ms-usuarios
+          image: edsaana/ms-usuarios:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3001
+          env:
+            - name: PORT
+              value: "3001"
+            # --- CONEXIÓN A LA BASE DE DATOS HELM ---
+            - name: DB_HOST
+              value: "postgres-postgresql" 
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              value: "postgres"
+            - name: DB_PASSWORD
+              value: "password_global"
+            - name: DB_NAME
+              value: "db_usuarios"
+            # --- CONEXIÓN A RABBITMQ HELM ---
+            - name: RABBITMQ_URL
+              value: "amqp://rabbit:rabbit@rabbitmq:5672"

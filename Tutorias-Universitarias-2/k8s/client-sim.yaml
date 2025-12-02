@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: client-sim-service
+spec:
+  selector:
+    app: client-sim
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client-sim-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: client-sim
+  template:
+    metadata:
+      labels:
+        app: client-sim
+    spec:
+      containers:
+        - name: client-sim
+          image: edsaana/client-sim:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            # Apuntamos al nombre del Service interno de K8s
+            - name: API_BASE_URL
+              value: "http://ms-tutorias-service:3000"
+            - name: AUTH_SERVICE_URL
+              value: "http://ms-auth-service:4000/auth"
