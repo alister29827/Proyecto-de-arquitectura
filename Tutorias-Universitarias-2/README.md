@@ -303,3 +303,5 @@ El objetivo final de este proyecto es evolucionar de docker-compose a un desplie
 * **Gestión de Infraestructura:** Desplegar PostgreSQL y RabbitMQ en K8s usando Helm charts.
 * **Gestión de Configuración:** Convertir las variables de entorno en **ConfigMaps y Secrets** de Kubernetes.
 * **API Gateway:** Integrar **Kong** como Ingress Controller en K8s para manejar el enrutamiento de tráfico externo y la seguridad JWT de forma centralizada.
+
+hola mundo
